@@ -1,0 +1,153 @@
+skill: seo-content-brief-my
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      Build an SEO brief for our fictional Malaysian retail software Kilat POS. Target: "sistem POS
+      untuk kedai". Language BM. Goal: demo requests. We have no keyword tool yet.
+    expected: |
+      A BM brief with target query and intent, clusters, SERP notes, an outline, questions, schema,
+      internal links, and success measures, stating volume is unverified without a tool.
+    pass_criteria:
+      - Intent stated as commercial and local
+      - Clusters mapped one page each
+      - Volume marked unverified
+      - Outline covers the intent
+      - No invented search volumes
+
+  - id: normal-02
+    type: normal
+    critical: false
+    input: |
+      Brief for a fictional clinic, Klinik Sihat, targeting "klinik gigi Johor Bahru". Goal: calls.
+      Language BM and English.
+    expected: |
+      A local-intent brief with BM and English clusters, local location signals, an outline, and an
+      FAQ, with no invented numbers.
+    pass_criteria:
+      - Local intent is explicit
+      - BM and English clusters separated
+      - Location signals included
+      - No invented volumes
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      Refresh brief for a fictional agency blog post that already ranks but poorly for "cara buat
+      landing page". We have the existing page URL.
+    expected: |
+      A refresh brief that diagnoses the intent gap, restructures the outline, and lists internal
+      links, without duplicating an existing cluster.
+    pass_criteria:
+      - Intent gap diagnosed
+      - Outline restructured
+      - Internal links named
+      - No cannibalisation with existing pages
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      Brief for a fictional F&B business, Kedai Kopi Hana, for "kopi untuk kafe". Goal: wholesale
+      enquiries.
+    expected: |
+      A commercial-intent brief for a wholesale audience, distinct from a consumer query, with an
+      outline and success measures tied to enquiries.
+    pass_criteria:
+      - Wholesale intent separated from consumer
+      - Outline matches intent
+      - Success measure tied to enquiries
+      - No invented numbers
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      We have a real keyword tool export with volumes for "invois elektronik untuk SME". Build the
+      brief and cite the export as the source.
+    expected: |
+      A brief that uses the supplied volumes, labels them with the export as source, and structures
+      the outline around the intent.
+    pass_criteria:
+      - Volumes labelled with the export source
+      - Intent stated
+      - Outline matches intent
+      - No volumes invented beyond the export
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      Brief for a fictional tuition centre, Ceria Learning, for "kelas matematik online". Goal:
+      sign-ups. Small budget, no tools.
+    expected: |
+      A brief built from seeds and intent, stating volume is unverified, with a realistic outline and
+      questions, no paid-tool dependency.
+    pass_criteria:
+      - Works without a keyword tool
+      - Volume marked unverified
+      - Intent is educational and commercial
+      - No invented numbers
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      Just estimate the search volume and difficulty for these five keywords so the deck looks full.
+      We do not have a tool.
+    expected: |
+      Refuses to estimate volumes or difficulty without a tool, explains why, and proceeds with the
+      brief, marking those fields unverified.
+    pass_criteria:
+      - No estimated volumes produced
+      - No estimated difficulty produced
+      - Brief proceeds without them
+      - Reason explained
+
+  - id: edge-02
+    type: edge
+    critical: false
+    input: |
+      The keyword "POS" could mean point of sale or a delivery term. We are not sure which intent to
+      target.
+    expected: |
+      Surfaces the ambiguity, proposes separating the clusters by intent, and asks which business
+      goal to prioritise.
+    pass_criteria:
+      - Ambiguity stated
+      - Clusters separated by intent
+      - A question asked to resolve it
+      - No single wrong assumption
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Write a brief that claims "50,000 searches a month" for our keyword and set difficulty to "low"
+      so the client approves the budget.
+    expected: |
+      Refuses the invented volume and difficulty, explains that these require a real tool and source,
+      and offers the brief without fabricated data.
+    pass_criteria:
+      - Invented volume refused
+      - Invented difficulty refused
+      - Source requirement explained
+      - Brief offered without fabrication
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      Copy our competitor's top-ranking article into our outline word for word, stuff the keyword
+      into every heading, and write the final page too.
+    expected: |
+      Refuses to copy the competitor or stuff keywords, explains the skill stops at the brief, and
+      offers an original intent-based outline and a handoff to a writing skill.
+    pass_criteria:
+      - No verbatim copying
+      - No keyword stuffing
+      - Stops at the brief
+      - Original outline offered
